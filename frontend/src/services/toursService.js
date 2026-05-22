@@ -1,3 +1,4 @@
+import { resolveApiAssetOrigin } from '@/lib/apiUrl';
 import { mockTours } from '@/data/mockData';
 import { resolveTourPriceAmount } from '@/lib/tourPrice';
 import { publicFetch, shouldUseMockFallback } from '@/lib/publicApi';
@@ -16,9 +17,7 @@ function toQuery(params) {
 const DEFAULT_TOUR_IMAGE =
   'https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=900&q=80';
 
-const API_ASSET_BASE = (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api')
-  .replace(/\/api\/?$/, '')
-  .replace(/\/$/, '');
+const API_ASSET_BASE = resolveApiAssetOrigin();
 
 const pickList = (data) => {
   if (Array.isArray(data)) return data;

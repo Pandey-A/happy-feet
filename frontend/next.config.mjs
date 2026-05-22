@@ -43,6 +43,17 @@ const nextConfig = {
       { protocol: 'http', hostname: 'localhost', pathname: '/uploads/**' },
       { protocol: 'http', hostname: '127.0.0.1', pathname: '/uploads/**' },
       { protocol: 'http', hostname: 'api', pathname: '/uploads/**' },
+      ...(apiProxyTarget
+        ? (() => {
+            try {
+              const { hostname, protocol } = new URL(apiProxyTarget);
+              const p = protocol.replace(':', '');
+              return [{ protocol: p, hostname, pathname: '/uploads/**' }];
+            } catch {
+              return [];
+            }
+          })()
+        : []),
     ],
   },
 };

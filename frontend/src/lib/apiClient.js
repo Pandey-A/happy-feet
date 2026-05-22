@@ -1,8 +1,9 @@
 import axios from 'axios';
-import { API_BASE_URL, API_TIMEOUT_MS } from '@/constants/site';
+import { resolveApiBaseUrl } from '@/lib/apiUrl';
+import { API_TIMEOUT_MS } from '@/constants/site';
 
 const apiClient = axios.create({
-  baseURL: API_BASE_URL,
+  baseURL: resolveApiBaseUrl(),
   timeout: API_TIMEOUT_MS,
   headers: { 'Content-Type': 'application/json' },
 });

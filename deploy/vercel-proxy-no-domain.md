@@ -21,7 +21,7 @@ No HTTPS required on the API. Keep Docker on port 5080.
 CORS is optional for browser traffic (same-origin via Vercel). Keep for direct API testing:
 
 ```env
-CORS_ORIGINS=https://happy-feet-travellers-frontend.vercel.app
+CORS_ORIGINS=https://happy-feet-frontend.vercel.app
 CORS_ALLOW_VERCEL=true
 ```
 

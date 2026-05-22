@@ -1,9 +1,8 @@
+import { resolveApiAssetOrigin } from '@/lib/apiUrl';
 import { mockGalleryImages } from '@/data/mockData';
 import { publicFetch, shouldUseMockFallback } from '@/lib/publicApi';
 
-const API_ASSET_BASE = (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api')
-  .replace(/\/api\/?$/, '')
-  .replace(/\/$/, '');
+const API_ASSET_BASE = resolveApiAssetOrigin();
 
 const pickItems = (data) => {
   if (Array.isArray(data)) return data;

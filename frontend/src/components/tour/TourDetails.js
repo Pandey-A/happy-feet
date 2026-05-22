@@ -8,7 +8,7 @@ import 'swiper/css';
 import 'swiper/css/pagination';
 import FAQAccordion from '@/components/common/FAQAccordion';
 import TripGalleryReel from '@/components/tour/TripGalleryReel';
-import { API_BASE_URL } from '@/constants/site';
+import { resolveApiAssetOrigin } from '@/lib/apiUrl';
 import { openTourItineraryPrint } from '@/lib/tourItineraryPrint';
 import { resolveTourPriceAmount } from '@/lib/tourPrice';
 import {
@@ -21,7 +21,7 @@ import {
 import { whatsappHref } from '@/lib/siteContact';
 const FALLBACK_TOUR_IMAGE =
   'https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=900&q=80';
-const API_ASSET_BASE = (API_BASE_URL || '').replace(/\/api\/?$/, '').replace(/\/$/, '');
+const API_ASSET_BASE = resolveApiAssetOrigin();
 
 function resolveImageUrl(value) {
   const src = String(value || '').trim();

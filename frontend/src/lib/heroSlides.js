@@ -1,4 +1,4 @@
-import { API_BASE_URL } from '@/constants/site';
+import { resolveApiAssetOrigin } from '@/lib/apiUrl';
 
 /** Default banners when API is unavailable (matches public/hero assets). */
 export const FALLBACK_HERO_SLIDES = [
@@ -54,8 +54,7 @@ export const FALLBACK_HERO_SLIDES = [
 ];
 
 export function getApiOrigin() {
-  const base = API_BASE_URL || 'http://localhost:5000/api';
-  return base.replace(/\/api\/?$/, '');
+  return resolveApiAssetOrigin();
 }
 
 /** Resolve CMS paths, backend uploads, or site-relative assets for next/image. */

@@ -1,6 +1,6 @@
 # Deploy: Vercel frontend + VPS API
 
-**Live frontend:** https://happy-feet-travellers-frontend.vercel.app/
+**Live frontend:** https://happy-feet-frontend.vercel.app/
 
 If the site shows “Loading departures…”, the frontend is up but it cannot reach the API (missing `NEXT_PUBLIC_API_URL`, API not deployed, or CORS).
 
@@ -13,9 +13,12 @@ If the site shows “Loading departures…”, the frontend is up but it cannot 
 
    | Name | Value |
    |------|--------|
-   | `NEXT_PUBLIC_API_URL` | `https://YOUR_API_HOST/api` |
+   | `API_PROXY_TARGET` | `http://103.22.140.216:5080` |
+   | `NEXT_PUBLIC_API_URL` | `/api` |
 
-   Replace `YOUR_API_HOST` with your real API domain (e.g. `api.happyfeet.com` or `1.2.3.4:5000` only for testing — use HTTPS in production).
+   See `frontend/.env.vercel.example` and `deploy/happy-feet-production.md`.
+
+   **Alternative** (API has HTTPS domain): only set `NEXT_PUBLIC_API_URL` = `https://api.yourdomain.com/api`.
 
 3. **Redeploy** (Deployments → ⋯ → Redeploy). Env vars are applied at **build** time.
 
@@ -35,14 +38,14 @@ If the site shows “Loading departures…”, the frontend is up but it cannot 
 In `backend/.env` on the server, set:
 
 ```env
-CORS_ORIGINS=https://happy-feet-travellers-frontend.vercel.app
+CORS_ORIGINS=https://happy-feet-frontend.vercel.app
 CORS_ALLOW_VERCEL=true
 ```
 
 `CORS_ALLOW_VERCEL=true` allows Vercel preview URLs (`https://*-*.vercel.app`). When you add a custom domain on Vercel, append it (comma-separated, **no trailing slashes**):
 
 ```env
-CORS_ORIGINS=https://happy-feet-travellers-frontend.vercel.app,https://happyfeet.com,https://www.happyfeet.com
+CORS_ORIGINS=https://happy-feet-frontend.vercel.app,https://happyfeet.com,https://www.happyfeet.com
 ```
 
 Restart the API after changing `.env`:

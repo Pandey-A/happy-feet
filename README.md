@@ -109,13 +109,20 @@ Default admin login (after seed): `admin@happyfeet.com` / `Admin@123` — change
 | `CORS_ORIGINS` | `https://yourdomain.com` | Comma-separated; must include the exact frontend origin (no trailing slash) |
 | `ADMIN_EMAIL` / `ADMIN_PASSWORD` | | Used on first boot / seed only |
 
-**Frontend** (build-time — set on Vercel/Netlify/etc.):
+**Frontend** (Vercel + VPS IP — see `deploy/happy-feet-production.md`):
+
+| Variable | Example |
+| -------- | ------- |
+| `API_PROXY_TARGET` | `http://103.22.140.216:5080` |
+| `NEXT_PUBLIC_API_URL` | `/api` |
+
+**Frontend** (API with HTTPS domain):
 
 | Variable | Example |
 | -------- | ------- |
 | `NEXT_PUBLIC_API_URL` | `https://api.yourdomain.com/api` |
 
-Copy from `frontend/.env.example` and `backend/.env.example` locally.
+Copy from `frontend/.env.example`, `frontend/.env.vercel.example`, and `backend/.env.example` locally.
 
 ### 2. Database
 
